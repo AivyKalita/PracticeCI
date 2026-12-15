@@ -24,7 +24,7 @@ pipeline {
 
         stage('Run Playwright Tests') {
             steps {
-                withCredentials([file(credentialsId: 'YOUR_CREDENTIAL_ID', variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: 'ENV_FILE', variable: 'ENV_FILE')]) {
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                         // Copies the secret file into your workspace as '.env' before running tests
                         bat 'copy /Y "%ENV_FILE%" .env'
