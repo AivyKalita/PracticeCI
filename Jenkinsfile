@@ -1,6 +1,15 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Select target environment')
+        choice(
+            name: 'USER_ROLE',
+            choices: ['admin', 'user', 'all'],
+            description: 'Select user role to run tests with'
+        )
+    }
+
     tools {
         // Must match the exact names you gave in Step 2
         nodejs 'NodeJS'
@@ -28,7 +37,8 @@ pipeline {
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                         // Copies the secret file into your workspace as '.env' before running tests
                         bat 'copy /Y "%ENV_FILE%" .env'
-                        bat 'npx playwright test'
+                      //  bat 'npx playwright test'
+                       bat "set ENV=${params.ENVIRONMENT}&& set USER_ROLE=${params.USER_ROLE}&& npx playwright test"
                     }
                 }
             }
