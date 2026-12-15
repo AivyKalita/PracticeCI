@@ -24,9 +24,12 @@ pipeline {
 
         stage('Run Playwright Tests') {
             steps {
-                // Runs your tests. 'catchError' ensures Jenkins still generates the report even if a test fails!
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                    bat 'npx playwright test'
+                withCredentials([file(credentialsId: 'YOUR_CREDENTIAL_ID', variable: 'ENV_FILE')]) {
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        // Copies the secret file into your workspace as '.env' before running tests
+                        bat 'copy /Y "%ENV_FILE%" .env'
+                        bat 'npx playwright test'
+                    }
                 }
             }
         }
@@ -34,6 +37,7 @@ pipeline {
 
     post {
         always {
+             bat 'if exist .env del /f /q .env'// // Deletes the temporary .env file from the workspace for security
             // Generates and attaches the Allure report to the Jenkins build
             allure([
                 includeProperties: false,
