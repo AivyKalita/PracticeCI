@@ -51,13 +51,14 @@ jobs:
 
     # 3. ADDED: Package and deploy the Allure report to GitHub Pages
     - name: Upload Pages Artifact
+      id: upload-pages
       if: always()
       uses: actions/upload-pages-artifact@v3
       with:
         path: allure-report
 
     - name: Deploy to GitHub Pages
-      if: always()
+      if: steps.upload-pages.outcome == 'success'
       id: deployment
       uses: actions/deploy-pages@v4
     - uses: actions/upload-artifact@v4
