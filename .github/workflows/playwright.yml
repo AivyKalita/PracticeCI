@@ -18,6 +18,13 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -37,6 +44,22 @@ jobs:
         STAGING_USERNAME: ${{ secrets.STAGING_USERNAME }}
         STAGING_PASSWORD: ${{ secrets.STAGING_PASSWORD }}
       run: npx playwright test
+       # 2. ADDED: Generate Allure HTML report from allure-results
+    - name: Generate Allure Report
+      if: always()
+      run: npx allure-commandline generate allure-results --clean -o allure-report
+
+    # 3. ADDED: Package and deploy the Allure report to GitHub Pages
+    - name: Upload Pages Artifact
+      if: always()
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: allure-report
+
+    - name: Deploy to GitHub Pages
+      if: always()
+      id: deployment
+      uses: actions/deploy-pages@v4
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
