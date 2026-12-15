@@ -2,10 +2,10 @@
   "cookies": [
     {
       "name": "token",
-      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjFmYTlkNTUzYjhlODAwMTUzYTUwNzEiLCJpYXQiOjE3OTczMjgzMjd9.7cPZMBmLy6bGiFoX1ENXx6NSFiE2oShL4EzjK1YI_08",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjFmYTlkNTUzYjhlODAwMTUzYTUwNzEiLCJpYXQiOjE3OTczMjg3ODl9.UjCGcySnXA2Ya1XOcBOgyGVL0DgBXukHwXwHjsaa-wU",
       "domain": "thinking-tester-contact-list.herokuapp.com",
       "path": "/",
-      "expires": 1797364326.795247,
+      "expires": 1797364788.96737,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
