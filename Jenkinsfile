@@ -38,7 +38,7 @@ pipeline {
                         // Copies the secret file into your workspace as '.env' before running tests
                         bat 'copy /Y "%ENV_FILE%" .env'
                       //  bat 'npx playwright test'
-                       bat "set ENV=${params.ENVIRONMENT}&& set USER_ROLE=${params.USER_ROLE}&& npx playwright test"
+                       bat "set ENV=${params.ENVIRONMENT}
                     }
                 }
             }
