@@ -15,13 +15,13 @@ Aivytest ('Add contact button', async({selectedFixture1})=>{
 
 
 Aivytest('Fill and submit contact details', async({selectedFixture2})=>{
-    await selectedFixture2.Fill_Contact_Details(data.Contact1.First_Name, data.Contact1.Last_Name, data.Contact1.DateOfBirth, data.Contact1.Email, data.Contact1.phoneNumber, data.Contact1.Address1, data.Contact1.Address2, data.Contact1.City, data.Contact1.State, data.Contact1.postalCode, data.Contact1.Country);
+    await selectedFixture2.Fill_Contact_Details(data);
     await selectedFixture2.SubmitContactDetails();
     await selectedFixture2.ValidateAfterSubmitContactDetails();
 });
 
 Aivytest ('Fill and cancel contact details', async({selectedFixture2})=>{
-    await selectedFixture2.Fill_Contact_Details(data.Contact1.First_Name, data.Contact1.Last_Name, data.Contact1.DateOfBirth, data.Contact1.Email, data.Contact1.phoneNumber, data.Contact1.Address1, data.Contact1.Address2, data.Contact1.City, data.Contact1.State, data.Contact1.postalCode, data.Contact1.Country);
+    await selectedFixture2.Fill_Contact_Details(data);
     await selectedFixture2.CancelContactDetails();
     await selectedFixture2.ValidateAfterCancel();
 });

@@ -11,6 +11,34 @@
 "State": "Maharashtra",
 "postalCode": "781028",
 "Country": "India"
+},
+
+"Contact2":{
+"First_Name": "Banita",
+"Last_Name": "Mahajan",
+"DateOfBirth": "1989-07-10",
+"Email": "banita@gmail.com",
+"phoneNumber": "3655572328",
+"Address1": "Saltlake",
+"Address2": "Sector 1",
+"City": "Kolkata",
+"State": "West Bengal",
+"postalCode": "700091",
+"Country": "India"
+},
+
+"Contact3":{
+"First_Name": "Chandni",
+"Last_Name": "Nath",
+"DateOfBirth": "1989-07-10",
+"Email": "chandni@gmail.com",
+"phoneNumber": "3655572328",
+"Address1": "Adharsh Nagar",
+"Address2": "Hauz Khaas",
+"City": "Delhi",
+"State": "Delhi",
+"postalCode": "706091",
+"Country": "India"
 }
 
 }
