@@ -5,7 +5,7 @@ pipeline {
             steps {
                 cleanWs()
             }
-        }}
+        }
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Select target environment')
     }
@@ -57,4 +57,5 @@ pipeline {
             ])
         }
     }
+}
 }
