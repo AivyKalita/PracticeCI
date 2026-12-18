@@ -3,11 +3,8 @@ pipeline {
 
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Select target environment')
-        choice(
-            name: 'USER_ROLE',
-            choices: ['admin', 'user', 'all'],
-            description: 'Select user role to run tests with'
-        )
+    
+        
     }
 
     tools {
