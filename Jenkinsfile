@@ -32,7 +32,7 @@ pipeline {
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                         // Copies the secret file into your workspace as '.env' before running tests
                         bat 'copy /Y "%ENV_FILE%" .env'
-                        bat "set ENV=${params.ENVIRONMENT} && npx playwright test"
+                        bat "set ENV=${params.ENVIRONMENT}&& npx playwright test"
                     }
                 }
             }
