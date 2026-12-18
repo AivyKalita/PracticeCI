@@ -3,8 +3,6 @@ pipeline {
 
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Select target environment')
-    
-        
     }
 
     tools {
@@ -34,8 +32,7 @@ pipeline {
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                         // Copies the secret file into your workspace as '.env' before running tests
                         bat 'copy /Y "%ENV_FILE%" .env'
-                      //  bat 'npx playwright test'
-                       bat "set ENV=${params.ENVIRONMENT}
+                        bat "set ENV=${params.ENVIRONMENT} && npx playwright test"
                     }
                 }
             }
@@ -44,7 +41,7 @@ pipeline {
 
     post {
         always {
-             bat 'if exist .env del /f /q .env'// // Deletes the temporary .env file from the workspace for security
+            bat 'if exist .env del /f /q .env' // Deletes the temporary .env file from the workspace for security
             // Generates and attaches the Allure report to the Jenkins build
             allure([
                 includeProperties: false,
