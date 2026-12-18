@@ -1,11 +1,6 @@
 pipeline {
     agent any
-    stages {
-        stage('Clean Workspace') {
-            steps {
-                cleanWs()
-            }
-        }
+
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Select target environment')
     }
@@ -35,6 +30,8 @@ pipeline {
             steps {
                 withCredentials([file(credentialsId: 'ENV_FILE', variable: 'ENV_FILE')]) {
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        // Deletes old Allure results so previous failed runs don't merge into the report
+                        bat 'if exist allure-results rmdir /s /q allure-results'
                         // Copies the secret file into your workspace as '.env' before running tests
                         bat 'copy /Y "%ENV_FILE%" .env'
                         bat "set ENV=${params.ENVIRONMENT}&& npx playwright test"
@@ -57,5 +54,4 @@ pipeline {
             ])
         }
     }
-}
 }
