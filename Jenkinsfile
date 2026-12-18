@@ -1,6 +1,11 @@
 pipeline {
     agent any
-
+    stages {
+        stage('Clean Workspace') {
+            steps {
+                cleanWs()
+            }
+        }
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Select target environment')
     }
