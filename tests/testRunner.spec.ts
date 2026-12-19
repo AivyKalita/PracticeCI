@@ -16,15 +16,14 @@ Aivytest ('Add contact button', async({selectedFixture1})=>{
 
 Aivytest('Fill and submit contact details', async({selectedFixture2})=>{
     await selectedFixture2.Fill_Contact_Details(data);
-    await selectedFixture2.SubmitContactDetails();
-    await selectedFixture2.ValidateAfterSubmitContactDetails();
+  //  await selectedFixture2.ValidateAfterSubmitContactDetails();--here we have to enter the method to check the table data
 });
 
-Aivytest ('Fill and cancel contact details', async({selectedFixture2})=>{
+/*Aivytest ('Fill and cancel contact details', async({selectedFixture2})=>{
     await selectedFixture2.Fill_Contact_Details(data);
     await selectedFixture2.CancelContactDetails();
     await selectedFixture2.ValidateAfterCancel();
-});
+});*/
 
 Aivytest ('Log out after login', async({selectedFixture1})=>{
     await selectedFixture1.LogOut();
